@@ -59,10 +59,14 @@ folder Cloudflare Pages never uploads as static files is `functions/` (productio
 
 ## How to publish (only when John says so)
 
-1. Precondition: the Kepta version that handles `kepta://join/CODE` (Join sheet opens with the code filled in)
-   and has the Paste button must be LIVE on the App Store. Before that, the Open button shows Safari's
-   "address is invalid" alert for people on the current version, and step 2's Paste does not exist yet.
-   The app's invite share text should switch to the link in that same release.
+1. Timing (decided by the app side, kepta-app branch `invite-link-dec9`): publish BEFORE or ON THE SAME DAY
+   the first TestFlight build from that branch goes out, because that build's Share Invite sends
+   kepta.kitchen/join links (Flags.inviteWebLink) and they must not 404. Publishing early is harmless: no
+   message links here until that build exists, the page is noindex and not in the sitemap, and Kepta
+   1.2.17 and later already register `kepta://`, so on an older Kepta the Open button opens Kepta without the
+   sheet (the page says to update Kepta if that happens). Only people with no Kepta at all see Safari's
+   "address is invalid" alert if they tap it anyway; the button sits under "Already have Kepta?" and the
+   App Store badge under "New to Kepta?" right beside it.
 2. Fast-forward or merge `invite-link-dec9` into main (or cherry-pick its commits). Pages auto-deploys main.
 3. Check production with curl:
    - `curl -sI https://kepta.kitchen/join` is 200 and shows `x-robots-tag: noindex`
@@ -91,12 +95,23 @@ folder Cloudflare Pages never uploads as static files is `functions/` (productio
 - Lede: Someone shared their kitchen on Kepta with you. Joining shows you the same fridge, freezer, and
   pantry, and the same shopping list. Sharing is free.
 - Label: INVITE CODE, code shown as QX2-M4P, button: Copy Code (then Copied)
-- Already have Kepta? / Kepta opens with your code already filled in. / button: Open the Invite in Kepta
+- Already have Kepta? / Kepta opens with your code already filled in. If it doesn't, update Kepta from the
+  App Store, then tap this button again. / button: Open the Invite in Kepta
 - New to Kepta? / Kepta is free on the App Store for iPhone, and sharing a kitchen is free too. / badge /
   We'll copy your code when you tap the badge, so it's ready to paste.
   1. Install Kepta and create your account.
-  2. Come back to this page and tap Open the Invite in Kepta. Or in Kepta, open Settings, tap Join a
-     Household, then tap Paste.
+  2. Come back to this page and tap Open the Invite in Kepta. Or in Kepta, tap Join a Household on the
+     Kitchen tab or in Settings, then tap Paste.
+
+## The app side (kepta-app, Dec 9)
+
+- Branch `invite-link-dec9` (from app-1.2.18): kepta://join/CODE and kepta.kitchen/join#CODE open Join a
+  Household with the code filled in (it waits on the phone for 24 hours through install and sign up), a
+  system Paste button on that sheet (accepts the link, the whole message, QX2M4P, QX2-M4P, lowercase), a Join
+  a Household button on the empty Kitchen tab, and Share Invite sends one line with this page's link plus the
+  code. Its handoff: docs/invite-link.md.
+- Branch `invite-ul-dec9` (on top of claude/use-soon-widget): Associated Domains `applinks:kepta.kitchen`, so
+  this page's links open Kepta directly. Needs John's portal step first: docs/invite-universal-links.md.
 - Anyone with this code can join the kitchen and see what's in it, so only open invites from people you know.
 
 The page copies the code WITHOUT the hyphen (QX2M4P). The app's Paste should accept QX2M4P, QX2-M4P and
