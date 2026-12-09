@@ -37,7 +37,7 @@
       "name": "How long do Thanksgiving leftovers last in the fridge?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "USDA guidance is 3 to 4 days in the refrigerator for leftovers, including cooked turkey. A few items differ: quiche keeps 3 to 5 days, store-wrapped cooked ham slices 3 to 5 days, a whole store-wrapped cooked ham 1 week, and homemade eggnog 2 to 4 days."
+        "text": "USDA guidance is 3 to 4 days in the refrigerator for leftovers, including cooked turkey. A few items differ: gravy and chiffon pies keep only 1 to 2 days and homemade eggnog 2 to 4 days, while quiche and store-wrapped cooked ham slices keep 3 to 5 days, a whole store-wrapped cooked ham and hard-cooked eggs 1 week, and homemade cranberry sauce 7 to 10 days."
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Can you freeze Thanksgiving leftovers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most of them. FoodSafety.gov lists cooked turkey and other cooked poultry or meat leftovers at 2 to 6 months frozen, soups and stews at 2 to 3 months, and pumpkin or pecan pie at 1 to 2 months. Custard and chiffon pies should not be frozen, egg, chicken, ham, tuna and macaroni salads do not freeze well, and USDA FoodKeeper does not recommend freezing cranberry sauce because it turns watery. Frozen food stays safe indefinitely but loses moisture and flavor over time."
+        "text": "Most of them. FoodSafety.gov lists cooked turkey and other cooked poultry or meat leftovers at 2 to 6 months frozen, soups and stews at 2 to 3 months, and pumpkin or pecan pie at 1 to 2 months. Custard pies should not be frozen, USDA's FoodKeeper does not recommend freezing chiffon pies or cranberry sauce, egg, chicken, ham, tuna and macaroni salads do not freeze well, and USDA FoodKeeper does not recommend freezing cranberry sauce because it turns watery. Frozen food stays safe indefinitely but loses moisture and flavor over time."
       }
     },
     {
@@ -129,7 +129,7 @@
   tr.group th { background: rgba(15,110,86,0.04); color: var(--green); font-size: 0.8rem;
                 font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
                 padding-top: 0.6rem; padding-bottom: 0.6rem; }
-  /* Leftovers Clock: shown by script only, so the page reads the same without it. */
+  /* Leftovers Countdown: shown by script only, so the page reads the same without it. */
   .clock-panel { background: #fff; border: 1px solid var(--green); border-radius: 16px;
                  padding: 1.2rem 1.25rem 1.3rem; margin: 0 0 1.1rem; }
   .clock-panel[hidden], .clock-btn[hidden] { display: none; }
@@ -273,8 +273,8 @@
     <h2>How long each dish&nbsp;keeps</h2>
     <p class="kicker">Freezer times are for best quality: frozen food stays safe indefinitely but loses moisture and flavor the longer it&nbsp;waits.</p>
     <div class="clock-panel" id="leftovers-clock" hidden>
-      <h3>Leftovers&nbsp;Clock</h3>
-      <p class="clock-help">Tap the day you cooked. Each dish counts down the way Kepta does: from the shorter USDA figure, with the day you cooked as day 1. That ends a day sooner than the plan below, to play it&nbsp;safe.</p>
+      <h3>Leftovers&nbsp;Countdown</h3>
+      <p class="clock-help">Tap the day you cooked. Each dish counts down from the shorter USDA figure, with the day you cooked as day 1, the way Kepta counts. That ends a day sooner than the plan below, to play it&nbsp;safe.</p>
       <span class="clock-label" id="clock-days-label">The Day You&nbsp;Cooked</span>
       <div class="clock-days" role="group" aria-labelledby="clock-days-label"></div>
       <p class="clock-summary" aria-live="polite"></p>
@@ -283,7 +283,7 @@
         <a class="clock-btn quiet" href="https://apps.apple.com/app/id6805635396">Track These in&nbsp;Kepta</a>
       </div>
       <p class="clock-note"></p>
-      <p class="clock-note clock-kepta">In Kepta, log them the day you cook and the app keeps the same&nbsp;count.</p>
+      <p class="clock-note clock-kepta">In Kepta, leftovers you log count down 3 days to eat from the day you cook, like most dishes here. Gravy, eggnog, cranberry sauce, chiffon pie, and hard-cooked eggs have their own times&nbsp;above.</p>
     </div>
     <div class="table-wrap">
       <table>
@@ -307,13 +307,14 @@
           <tr data-keep="7"><th scope="row">Hard-cooked&nbsp;eggs</th><td data-label="Refrigerator">1&nbsp;week</td><td data-label="Freezer" class="no">Do not&nbsp;freeze</td></tr>
           <tr class="group"><th scope="rowgroup" colspan="3">Dessert and&nbsp;drinks</th></tr>
           <tr data-keep="3"><th scope="row">Pumpkin or pecan pie, after&nbsp;baking</th><td data-label="Refrigerator">3 to 4&nbsp;days</td><td data-label="Freezer">1 to 2&nbsp;months</td></tr>
-          <tr data-keep="3"><th scope="row">Custard and chiffon pies, after&nbsp;baking</th><td data-label="Refrigerator">3 to 4&nbsp;days</td><td data-label="Freezer" class="no">Do not&nbsp;freeze</td></tr>
+          <tr data-keep="3"><th scope="row">Custard pies, after&nbsp;baking</th><td data-label="Refrigerator">3 to 4&nbsp;days</td><td data-label="Freezer" class="no">Do not&nbsp;freeze</td></tr>
+          <tr data-keep="1"><th scope="row">Chiffon pies, like chocolate or&nbsp;lemon<span class="note">FoodKeeper's time. The Cold Food Storage Chart groups them with custard pies at 3 to 4&nbsp;days</span></th><td data-label="Refrigerator">1 to 2&nbsp;days</td><td data-label="Freezer" class="no">Not&nbsp;recommended</td></tr>
           <tr data-keep="3"><th scope="row">Quiche with filling, after&nbsp;baking</th><td data-label="Refrigerator">3 to 5&nbsp;days</td><td data-label="Freezer">2 to 3&nbsp;months</td></tr>
           <tr data-keep="2"><th scope="row">Homemade&nbsp;eggnog</th><td data-label="Refrigerator">2 to 4&nbsp;days</td><td data-label="Freezer" class="no">Do not&nbsp;freeze</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="fineprint">Item times are from the FoodSafety.gov Cold Food Storage Chart. General leftovers times are from USDA's Leftovers and Food Safety&nbsp;page.</p>
+    <p class="fineprint">Item times are from the FoodSafety.gov Cold Food Storage Chart and, for gravy, cranberry sauce, and chiffon pies, USDA's FoodKeeper data. General leftovers times are from USDA's Leftovers and Food Safety&nbsp;page.</p>
   </section>
 
   <section>
@@ -343,8 +344,7 @@
         <p>Reheat leftovers to 165°F, measured with a food thermometer. Bring sauces, soups, and gravies to a rolling boil, and cover leftovers while they&nbsp;reheat.</p>
         <ul class="steps">
           <li><span class="dot">●</span><span>In the microwave, cover the dish, rotate it, and add a little liquid if it&nbsp;needs it.</span></li>
-          <li><span class="dot">●</span><span>Vent the cover, then check the temperature in several places, because microwaves leave cold&nbsp;spots.</span></li>
-          <li><span class="dot">●</span><span>Let it rest before&nbsp;serving.</span></li>
+          <li><span class="dot">●</span><span>Vent the cover, let it rest, then check the temperature in several places, because microwaves leave cold&nbsp;spots.</span></li>
           <li><span class="dot">●</span><span>Food left over after reheating to 165°F is safe to&nbsp;refreeze.</span></li>
         </ul>
       </div>
@@ -361,7 +361,7 @@
       </div>
       <div class="card">
         <span class="when">By Saturday, day&nbsp;2</span>
-        <p>Be honest about what you'll actually eat. Freeze the rest now, while it still has its best texture, but keep the custard pie and the salads out of the freezer: they don't freeze&nbsp;well.</p>
+        <p>Use the gravy and any chiffon pie first: they keep only 1 to 2&nbsp;days. Be honest about what you'll actually eat. Freeze the rest now, while it still has its best texture, but keep the custard and chiffon pies, the salads, and the cranberry sauce out of the freezer: they don't freeze&nbsp;well.</p>
       </div>
       <div class="card">
         <span class="when">Sunday and&nbsp;Monday</span>
@@ -375,7 +375,7 @@
     <p class="kicker">Kepta is a free kitchen inventory app for iPhone. It won't cook the turkey, but it will keep track of where all of it&nbsp;went.</p>
     <div class="card">
       <ul>
-        <li><span class="dot">●</span><span><strong>Add the leftovers in a tap or two.</strong> Type a couple of letters, pick from the suggestions, and Kepta guesses the category and the&nbsp;spot.</span></li>
+        <li><span class="dot">●</span><span><strong>Add the leftovers in a tap or two.</strong> Tap Log a Leftover on the Add tab, name the dish, and pick Cooked It Myself or Restaurant /&nbsp;Takeout.</span></li>
         <li><span class="dot">●</span><span><strong>A countdown to eat them.</strong> Leftovers in the fridge get a countdown instead of a freshness color, so you can see what needs eating first. Kepta plays it safe: it counts Thursday as day 1, so Thursday&#39;s leftovers say eat today on&nbsp;Saturday.</span></li>
         <li><span class="dot">●</span><span><strong>A daily reminder that names the item,</strong> the actual turkey or stuffing to use soon, not a generic&nbsp;nag.</span></li>
         <li><span class="dot">●</span><span><strong>Family sharing, free.</strong> One six-character invite code puts everyone in the same kitchen, so the whole house sees what's left and nobody wonders whether the pie is&nbsp;gone.</span></li>
@@ -383,7 +383,7 @@
         <li><span class="dot">●</span><span><strong>For the rest of the week,</strong> a shopping list grouped by aisle and more than 100 recipes ranked by what's still in your&nbsp;kitchen.</span></li>
       </ul>
     </div>
-    <p class="fineprint">Kepta is free, with no ads and no item limits. Kepta Plus is an optional upgrade for deeper money&nbsp;reports.</p>
+    <p class="fineprint">Kepta is free, with no ads and no item limits. Kepta Plus is an optional upgrade for deeper money reports and more recipe&nbsp;filters.</p>
   </section>
 
   <div class="cta">
@@ -411,7 +411,7 @@
   </footer>
 </main>
 <script>
-// Leftovers Clock. Counts each dish down from the low end of the refrigerator time
+// Leftovers Countdown. Counts each dish down from the low end of the refrigerator time
 // already printed in its row (data-keep). Runs in the browser only: nothing is sent
 // or stored. The reminder is a calendar file built here on the page.
 (function () {
@@ -437,11 +437,21 @@
 
   var now = new Date();
   var today = day(now.getFullYear(), now.getMonth(), now.getDate());
+  // Thanksgiving is the fourth Thursday of November. Once this year's holiday weekend
+  // is more than a week behind us, the buttons move to next year's dates, so the
+  // countdown never opens on a week of dishes that are all past.
+  function thanksgiving(y) {
+    var first = day(y, 10, 1);
+    return day(y, 10, 1 + ((4 - first.getDay() + 7) % 7) + 21);
+  }
+  var tg = thanksgiving(today.getFullYear());
+  if (between(tg, today) > 10) tg = thanksgiving(today.getFullYear() + 1);
+  function short(dt) { return DAYS[dt.getDay()].slice(0, 3) + ' ' + dt.getDate(); }
   var choices = [
-    { label: 'Wed 25', date: day(2026, 10, 25) },
-    { label: 'Thanksgiving', date: day(2026, 10, 26) },
-    { label: 'Fri 27', date: day(2026, 10, 27) },
-    { label: 'Sat 28', date: day(2026, 10, 28) }
+    { label: short(addDays(tg, -1)), date: addDays(tg, -1) },
+    { label: 'Thanksgiving', date: tg },
+    { label: short(addDays(tg, 1)), date: addDays(tg, 1) },
+    { label: short(addDays(tg, 2)), date: addDays(tg, 2) }
   ];
   var dup = choices.some(function (c) { return between(c.date, today) === 0; });
   if (!dup) choices.push({ label: 'Today', date: today });
@@ -510,7 +520,8 @@
       else {
         frac = remaining / d.keep;
         tone = 'o';
-        text = remaining === 1 ? 'eat today' : span(remaining) + ' to eat';
+        // Kepta itself never shows more than 3 days to eat, so longer rows say "left".
+        text = remaining === 1 ? 'eat today' : span(remaining) + (remaining > 3 ? ' left' : ' to eat');
       }
       d.wrap.className = 'dish-clock ' + tone;
       d.left.textContent = text;
@@ -558,10 +569,10 @@
     var title = 'Eat or Freeze the Leftovers by Tomorrow';
     var desc = 'Cooked ' + longDate(cooked) + '. Most leftovers keep through ' + longDate(addDays(cooked, 2)) +
       ' in the refrigerator. That is the shorter USDA figure of 3 days, counting the day you cooked. Freeze today what you will not finish.\n\n' +
-      'Counted the same way, homemade eggnog gets 2 days and hard-cooked eggs get 7. Reheat leftovers to 165\u00B0F.\n\n' +
+      'Counted the same way, gravy and chiffon pie get just the day you cooked, so they were due yesterday. Homemade eggnog gets 2 days, and homemade cranberry sauce and hard-cooked eggs get 7. Custard and chiffon pies, salads, eggnog, and cranberry sauce do not freeze well. Reheat leftovers to 165\u00B0F.\n\n' +
       'When in doubt, throw it out.\n\nhttps://kepta.kitchen/thanksgiving-leftovers';
     var lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kepta//Leftovers Clock//EN', 'CALSCALE:GREGORIAN',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kepta//Leftovers Countdown//EN', 'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH', 'BEGIN:VEVENT',
       'UID:leftovers-' + stamp(cooked) + '-' + utc + '@kepta.kitchen',
       'DTSTAMP:' + utc,
