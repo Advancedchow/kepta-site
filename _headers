@@ -2,3 +2,12 @@
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+/join
+  X-Robots-Tag: noindex
+
+/join.html
+  X-Robots-Tag: noindex
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
