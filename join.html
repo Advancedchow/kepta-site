@@ -119,6 +119,8 @@
 
   .missing { max-width: 640px; margin: 0 auto; }
   .missing .card { text-align: left; }
+  /* The badge keeps its clear space inside the card padding, so the card bottom matches its top. */
+  .card > .get-row:last-child { margin-bottom: -13px; }
   noscript p { max-width: 640px; margin: 0 auto 1.5rem; text-align: center; }
 
   /* Phones: tighter top so the code and the Open button sit near the first screen. */
