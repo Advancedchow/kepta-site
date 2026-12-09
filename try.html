@@ -237,7 +237,7 @@
       <section aria-labelledby="qa">
         <h2 id="qa">Quick Add</h2>
         <div class="chips" id="chips"></div>
-        <p class="hint" id="hint">One tap adds a food. Kepta fills in how long it&nbsp;keeps.</p>
+        <p class="hint" id="hint">One tap adds a food, and Log a Leftover adds what you cooked. Kepta fills in how long each&nbsp;keeps.</p>
       </section>
     </div>
   </div>
@@ -394,11 +394,11 @@
     card.appendChild(img); card.appendChild(body);
 
     function finish(count) {
-      var saved = el('p', 'saved', money(count ? 0 : TOTAL) + ' Saved');
+      var saved = el('p', 'saved', money(count ? 0 : TOTAL) + ' to Money Saved');
       saved.setAttribute('aria-label', money(TOTAL) + ' saved');
       body.appendChild(saved);
       var after = el('div', 'after' + (count ? ' slide' : ''));
-      after.appendChild(el('p', 'fine', 'Counted at typical prices, for the share the recipe uses. In Kepta you can set your own.'));
+      after.appendChild(el('p', 'fine', 'Added to Money Saved in Insights, at typical prices for the share the recipe uses. In Kepta you can set your own.'));
       var p = el('p', null, 'Now try it with your own kitchen.'); p.style.fontWeight = '700';
       after.appendChild(p);
       var a = el('a', 'badge'); a.href = 'https://apps.apple.com/app/id6805635396';
@@ -410,8 +410,8 @@
       (function step(t) {
         if (start === null) start = t;
         var p2 = Math.min(1, (t - start) / 650), e = 1 - Math.pow(1 - p2, 3);
-        saved.textContent = money(TOTAL * e) + ' Saved';
-        if (p2 < 1) requestAnimationFrame(step); else saved.textContent = money(TOTAL) + ' Saved';
+        saved.textContent = money(TOTAL * e) + ' to Money Saved';
+        if (p2 < 1) requestAnimationFrame(step); else saved.textContent = money(TOTAL) + ' to Money Saved';
       })(performance.now());
     }
 
