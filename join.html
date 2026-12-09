@@ -104,14 +104,16 @@
   /* Apple's official badge, unmodified: 52 px tall, quarter-height clear space, no motion. */
   .store-badge { display: inline-block; margin: 13px; line-height: 0; }
   .store-badge img { display: block; height: 52px; width: auto; }
-  .get-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0 0 0 -13px; }
+  .get-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0 0 0.5rem -13px; }
   /* App Store QR: desktop pointers only. Phones and tablets keep the badge. */
   .get-qr { display: none; margin: 0; }
   @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .get-qr { display: flex; align-items: center; gap: 1rem; text-align: left; }
-    .get-qr svg { display: block; flex: none; width: 128px; height: 128px; border-radius: 12px;
+    .get-qr svg { display: block; flex: none; width: 112px; height: 112px; border-radius: 12px;
       box-shadow: 0 0 0 1px var(--card-border), 0 8px 22px rgba(28,28,26,.07); }
-    .get-qr figcaption { max-width: 11.5rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+    .get-qr figcaption { max-width: 9rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+    /* Room for the badge and the QR side by side in the New to Kepta card. */
+    .paths { grid-template-columns: 1fr 1.3fr; }
     .get-qr strong { display: block; color: var(--ink); font-weight: 600; }
   }
 
@@ -119,6 +121,14 @@
   .missing .card { text-align: left; }
   noscript p { max-width: 640px; margin: 0 auto 1.5rem; text-align: center; }
 
+  /* Phones: tighter top so the code and the Open button sit near the first screen. */
+  @media (max-width: 599px) {
+    main { padding-top: 1.25rem; }
+    .hero { margin: 0.4rem 0 1.3rem; }
+    .lede { font-size: 1.08rem; }
+    section { margin-bottom: 1.6rem; }
+    .card { padding: 1.25rem 1.3rem; }
+  }
   footer { color: var(--muted); font-size: 1rem; margin-top: 3.25rem; text-align: center; }
   footer a { color: var(--green); }
   /* No orphan lines: headings and short blocks balance their lines, paragraphs wrap
@@ -151,6 +161,7 @@
       <h1>Join a Family Kitchen on&nbsp;Kepta</h1>
     </section>
     <p>This page needs JavaScript to show your invite code. Ask the person who invited you for their six-character invite code, then in Kepta open Settings, tap Join a Household, and enter&nbsp;it.</p>
+    <p><a class="store-badge" href="https://apps.apple.com/app/id6805635396"><img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a></p>
   </noscript>
 
   <!-- Shown when the link carries a valid code. The code is read from the part of the
@@ -179,11 +190,14 @@
             <p>Kepta opens with your code already filled&nbsp;in.</p>
             <p class="action"><a class="btn-primary" id="open-app" href="kepta://join/">Open the Invite in&nbsp;Kepta</a></p>
           </div>
-          <p data-other hidden>On your iPhone, open Kepta, tap the gear on the Kitchen tab to open Settings, tap Join a Household, and enter the code&nbsp;above.</p>
+          <div data-other hidden>
+            <p>On your iPhone, this page has a button that opens the invite in Kepta with the code filled&nbsp;in.</p>
+            <p>You can also enter the code by hand: in Kepta, tap the gear on the Kitchen tab to open Settings, then tap Join a&nbsp;Household.</p>
+          </div>
         </div>
         <div class="card">
           <h2>New to&nbsp;Kepta?</h2>
-          <p>Kepta is free on the App Store, and sharing a kitchen is free&nbsp;too.</p>
+          <p>Kepta is free on the App Store for iPhone, and sharing a kitchen is free&nbsp;too.</p>
           <div class="get-row">
             <a class="store-badge" id="get-app" href="https://apps.apple.com/app/id6805635396"><img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
             <figure class="get-qr">
@@ -212,7 +226,7 @@
     <section class="missing">
       <div class="card">
         <h2>New to&nbsp;Kepta?</h2>
-        <p>Kepta is free on the App Store, and sharing a kitchen is free&nbsp;too.<span data-other hidden> Kepta is an iPhone&nbsp;app.</span></p>
+        <p>Kepta is free on the App Store for iPhone, and sharing a kitchen is free&nbsp;too.</p>
         <div class="get-row">
           <a class="store-badge" href="https://apps.apple.com/app/id6805635396"><img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
           <figure class="get-qr">

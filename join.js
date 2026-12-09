@@ -48,8 +48,8 @@
       $('code-spoken').textContent = '';
       $('open-app').setAttribute('href', 'kepta://join/');
       $('no-code-title').textContent = result.state === 'missing'
-        ? 'This Invite Link Is Missing Its Code'
-        : "This Invite Code Doesn't Look Right";
+        ? 'This Invite Link Is Missing Its\u00a0Code'
+        : "This Invite Code Doesn't Look\u00a0Right";
       invite.hidden = true;
       noCode.hidden = false;
     }
