@@ -144,7 +144,7 @@
     }
   ],
   "index_kepta_bridge": {
-    "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+    "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
     "kepta_figures": []
   },
   "foods": [
@@ -461,7 +461,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -666,7 +666,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -833,7 +833,7 @@
         }
       ],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -981,7 +981,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -1179,7 +1179,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -1336,9 +1336,8 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "In Kepta, a sealed pack of lunch meat gets 14 days, and 3 days once you mark it opened, the early end of USDA’s range. Meat sliced at the counter is already open, so mark it Opened when you add it.",
+        "text": "In Kepta, lunch meat gets 3 days, the early end of USDA’s range for an opened pack or meat sliced at the counter. A date you set yourself always wins.",
         "kepta_figures": [
-          "14 days",
           "3 days"
         ],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
@@ -1487,7 +1486,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -1579,7 +1578,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -1859,7 +1858,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -2012,7 +2011,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -2888,7 +2887,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -3098,7 +3097,7 @@
         }
       ],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -3292,7 +3291,7 @@
         }
       ],
       "kepta_bridge": {
-        "text": "Kepta’s own dates lean early. Where USDA gives a range, Kepta starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
+        "text": "Kepta’s own dates usually lean early. Where USDA gives a range, Kepta mostly starts from the early end so food gets eaten in time, and a date you set yourself always wins.",
         "kepta_figures": [],
         "source": "Kepta app catalog, checked by the Kepta chat on 2026-11-25. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
