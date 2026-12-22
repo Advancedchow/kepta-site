@@ -259,11 +259,11 @@
   // (never in the page or in storage) and is dropped once used.
   var pending = null;
 
-  function waitForRetry(retry) {
+  function waitForRetry(retry, message) {
     pending = retry;
     only("confirm");
     el("continueBtn").disabled = false;
-    say("confirmMsg", TEXT.offline, false);
+    say("confirmMsg", message || TEXT.offline, false);
   }
 
   async function useHashLink(client, tokens) {
@@ -301,9 +301,10 @@
     }
     var error = result && result.error;
     var session = result && result.data && result.data.session;
-    if (error && isOffline(error)) {
+    if (error && (isOffline(error) || isTooMany(error))) {
       // Nothing was used up; the same tap can be tried again.
-      waitForRetry(function () { return useTokenHash(client, tokenHash); });
+      waitForRetry(function () { return useTokenHash(client, tokenHash); },
+                   isTooMany(error) ? TEXT.tooMany : TEXT.offline);
       return;
     }
     pending = null;
@@ -311,7 +312,7 @@
       showUpdate(session.user && session.user.email);
       return;
     }
-    showRequest(error && isTooMany(error) ? TEXT.tooMany : TEXT.expired);
+    showRequest(TEXT.expired);
   }
 
   function wireForms(client) {
