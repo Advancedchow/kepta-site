@@ -44,7 +44,7 @@
   var RESET_PAGE = (location.origin === PREVIEW ? PREVIEW : HOME) + "/reset";
 
   var MIN_LEN = 6;   // the app's own rule: "Passwords need at least 6 characters."
-  var MAX_LEN = 72;  // Supabase refuses longer passwords
+  var MAX_BYTES = 72; // Supabase refuses passwords over 72 bytes (an emoji or accented letter takes 2 to 4)
   var RESEND_WAIT = 60; // seconds; Supabase allows one reset email a minute per address
 
   var TEXT = {
@@ -59,7 +59,7 @@
     appLink: "That link can’t be finished on this page. Ask for a new one below.",
     timedOut: "This page waited too long and the link stopped working. Ask for a new one below.",
     short: "Passwords need at least 6 characters.",
-    long: "Passwords can be at most 72 characters.",
+    long: "That password is too long. Try a shorter one.",
     mismatch: "Those passwords don’t match.",
     same: "That’s already your password. Pick a different one, or just sign in with it.",
     leaked: "That password has shown up in a data leak on another site. Pick a different one.",
@@ -193,7 +193,9 @@
     });
 
     wireForms(client);
-    route(client);
+    // A malformed link can make the library throw instead of answering with
+    // an error. Never leave the page stuck on the loading line.
+    route(client).catch(function () { showRequest(TEXT.linkFailed); });
   });
 
   async function route(client) {
@@ -216,12 +218,22 @@
     //    Only a password recovery link is accepted here; any other kind is
     //    dropped without signing in.
     if (tokens && link.hashType === "recovery") {
-      var set = await client.auth.setSession(tokens);
+      var set;
+      try {
+        set = await client.auth.setSession(tokens);
+      } catch (e) {
+        set = { error: e };
+      }
       tokens = null;
       if (set.error || !set.data || !set.data.session) {
         showRequest(set.error && isOffline(set.error) ? TEXT.offline : TEXT.expired);
         return;
       }
+      // The browser's History list may still hold the first address, tokens
+      // and all, even after the address bar was cleaned. Trading the link's
+      // refresh token for a new one right away means that copy can't start a
+      // new sign-in later. (Its access token still runs out within the hour.)
+      try { await client.auth.refreshSession(); } catch (e) { /* the current sign-in still works */ }
       showUpdate(set.data.session.user && set.data.session.user.email);
       return;
     }
@@ -242,7 +254,8 @@
 
     // A refresh of this tab after the link was used: the short sign-in is
     // still in sessionStorage.
-    var current = await client.auth.getSession();
+    var current = null;
+    try { current = await client.auth.getSession(); } catch (e) { current = null; }
     var session = current && current.data && current.data.session;
     if (session) {
       showUpdate(session.user && session.user.email);
@@ -337,6 +350,14 @@
     });
 
     // ---- Step 2: save the new password. ----
+    function clearPasswords() {
+      el("pw1").value = "";
+      el("pw2").value = "";
+      el("showPw").checked = false;
+      el("pw1").type = "password";
+      el("pw2").type = "password";
+    }
+
     el("showPw").addEventListener("change", function () {
       var type = el("showPw").checked ? "text" : "password";
       el("pw1").type = type;
@@ -348,7 +369,7 @@
       var pw1 = el("pw1").value;
       var pw2 = el("pw2").value;
       if (pw1.length < MIN_LEN) { say("updateMsg", TEXT.short, false); return; }
-      if (pw1.length > MAX_LEN) { say("updateMsg", TEXT.long, false); return; }
+      if (new TextEncoder().encode(pw1).length > MAX_BYTES) { say("updateMsg", TEXT.long, false); return; }
       if (pw1 !== pw2) { say("updateMsg", TEXT.mismatch, false); return; }
 
       var button = el("saveBtn");
@@ -364,15 +385,11 @@
       var error = result && result.error;
 
       if (!error) {
-        el("pw1").value = "";
-        el("pw2").value = "";
+        clearPasswords();
         // Scope "local" signs out only this browser. Without it the library
         // signs the account out everywhere, including the person's phone.
         try { await client.auth.signOut({ scope: "local" }); } catch (e) { /* nothing to undo */ }
         try { window.sessionStorage.clear(); } catch (e) { /* storage blocked */ }
-        el("showPw").checked = false;
-        el("pw1").type = "password";
-        el("pw2").type = "password";
         only("done");
         button.disabled = false;
         return;
@@ -390,6 +407,7 @@
         say("updateMsg", TEXT.offline, false);
       } else if (isSessionGone(error)) {
         try { await client.auth.signOut({ scope: "local" }); } catch (e) { /* already gone */ }
+        clearPasswords();
         showRequest(TEXT.timedOut);
       } else {
         say("updateMsg", TEXT.generic, false);
