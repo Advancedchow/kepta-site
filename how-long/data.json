@@ -262,9 +262,11 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Log cooked rice as a leftover and Kepta gives it 3 days in the fridge, counting the day you cooked it. That is USDA’s shorter leftovers figure, on purpose, so it gets eaten in time. A date you set yourself always wins.",
+        "text": "Log cooked rice as a leftover and Kepta gives it 3 days in the fridge, counting the day you log it. That is the early end of USDA’s 3 to 4 days for leftovers, shorter than its 4 to 6 days for cooked rice, so it gets eaten in time. A date you set yourself always wins.",
         "kepta_figures": [
-          "3 days"
+          "3 days",
+          "3 to 4 days",
+          "4 to 6 days"
         ],
         "source": "Kepta app date rules, checked by tools/food-pages-check.js (Kepta docs repo) against live Kepta 1.2.15 and build 81 on 2026-12-21. These are Kepta refrigerator or pantry dates, not USDA figures."
       },
@@ -461,7 +463,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Log cooked pasta as a leftover and Kepta gives it 3 days in the fridge, counting the day you cooked it, the early end of USDA’s 3 to 5 days. A date you set yourself always wins.",
+        "text": "Log cooked pasta as a leftover and Kepta gives it 3 days in the fridge, counting the day you log it, the early end of USDA’s 3 to 5 days. A date you set yourself always wins.",
         "kepta_figures": [
           "3 days",
           "3 to 5 days"
@@ -839,7 +841,7 @@
         }
       ],
       "kepta_bridge": {
-        "text": "In Kepta, leftover pizza gets 3 days in the fridge, the early end of USDA’s 3 to 4 days. A date you set yourself always wins.",
+        "text": "Log pizza as a leftover and Kepta gives it 3 days in the fridge, counting the day you log it, the early end of USDA’s 3 to 4 days. A date you set yourself always wins.",
         "kepta_figures": [
           "3 days",
           "3 to 4 days"
@@ -990,7 +992,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Log soup or stew as a leftover and Kepta gives it 3 days in the fridge, counting the day you cooked it, the early end of USDA’s 3 to 4 days. A date you set yourself always wins.",
+        "text": "Log soup or stew as a leftover and Kepta gives it 3 days in the fridge, counting the day you log it, the early end of USDA’s 3 to 4 days. A date you set yourself always wins.",
         "kepta_figures": [
           "3 days",
           "3 to 4 days"
@@ -1191,7 +1193,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "Log a dish as a leftover and Kepta gives it 3 days in the fridge, counting the day you cooked it, the early end of USDA’s 3 to 4 days. A date you set yourself always wins.",
+        "text": "Log a dish as a leftover and Kepta gives it 3 days in the fridge, counting the day you log it, the early end of USDA’s 3 to 4 days. A date you set yourself always wins.",
         "kepta_figures": [
           "3 days",
           "3 to 4 days"
@@ -2035,7 +2037,7 @@
       ],
       "foodkeeper_notes_shown": [],
       "kepta_bridge": {
-        "text": "In Kepta, shredded cheese gets 30 days in the fridge, the same 1 month USDA gives. A date you set yourself always wins.",
+        "text": "In Kepta, a sealed bag of shredded cheese gets 30 days in the fridge, the same 1 month USDA gives. A date you set yourself always wins.",
         "kepta_figures": [
           "30 days",
           "1 month"
@@ -3128,7 +3130,7 @@
         }
       ],
       "kepta_bridge": {
-        "text": "In Kepta, bagged salad gets 5 days in the fridge, the late end of USDA’s 3 to 5 days. USDA gives an opened bag 2 days, so once you open it, set that date yourself and it wins.",
+        "text": "In Kepta, bagged salad gets 5 days in the fridge, the late end of USDA’s 3 to 5 days. USDA gives an opened bag 2 days, and so does Kepta once you mark the bag Opened. A date you set yourself always wins.",
         "kepta_figures": [
           "5 days",
           "3 to 5 days",
@@ -3489,7 +3491,7 @@
         }
       ],
       "kepta_bridge": {
-        "text": "Kepta’s date for bread is shorter than USDA’s: 7 days in the pantry, because bread at home often goes stale or moldy before 14. For a whole wheat loaf, USDA’s 3 to 5 days is the safer guide. A date you set yourself always wins.",
+        "text": "Kepta’s date for bread is shorter than USDA’s: 7 days in the pantry. For a whole wheat loaf, USDA’s 3 to 5 days is the safer guide. A date you set yourself always wins.",
         "kepta_figures": [
           "7 days",
           "3 to 5 days"
