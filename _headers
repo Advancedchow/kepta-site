@@ -2,3 +2,14 @@
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# The password reset page. Its own content policy: scripts and styles only
+# from kepta.kitchen plus the one pinned library file, network calls only to
+# Kepta's Supabase, never shown inside another site's frame, no referrer sent
+# anywhere, never stored in a cache.
+/reset
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js; style-src 'self'; img-src 'self'; connect-src https://oqqubkcgatycxzvqxmeg.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Opener-Policy: same-origin

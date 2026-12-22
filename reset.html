@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=6805635396">
+<title>Reset Your Kepta Password</title>
+<meta name="description" content="Pick a new password for your Kepta account.">
+<meta name="theme-color" content="#0F6E56">
+<link rel="canonical" href="https://kepta.kitchen/reset">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/reset.css?v=1">
+<!-- reset.js runs first and waits for the page to finish loading, so the
+     library below is ready when it starts. The library is pinned to one exact
+     version, and the integrity line makes the browser refuse it if even one
+     byte differs from the published npm file. _headers allows this one
+     address and nothing else from outside kepta.kitchen. -->
+<script src="/reset.js?v=1" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
+        integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
+        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+</head>
+<body>
+<header class="site">
+  <img src="/kepta-logo.png" alt="">
+  <a class="wordmark" href="/">Kepta</a>
+  <nav>
+    <a href="/support">Support</a>
+  </nav>
+</header>
+<main>
+  <h1>Reset Your Kepta&nbsp;Password</h1>
+
+  <noscript>
+    <p class="msg bad">This page needs JavaScript to reset a password. If you can’t
+    turn it on, email <a href="mailto:support@kepta.kitchen">support@kepta.kitchen</a> and
+    we’ll help you get back&nbsp;in.</p>
+  </noscript>
+
+  <p id="loading" class="js-only muted" role="status">Getting the page&nbsp;ready…</p>
+
+  <!-- Step 1: ask for the reset email. Inputs carry no name, so if the script
+       ever failed the form would send nothing anywhere. -->
+  <section id="request" class="card hidden">
+    <p>Type the email you use for Kepta. We’ll send it a link for picking a new
+    password. The link works once and stops working after about an&nbsp;hour.</p>
+    <form id="requestForm" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email"
+             autocapitalize="off" spellcheck="false" maxlength="254" required>
+      <button id="sendBtn" type="submit">Send Reset Link</button>
+    </form>
+    <div id="requestMsg" class="msg hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Step 1b: a link in the token form landed here. One tap before it is
+       used, so an email safety scanner that opens links can't use it up. -->
+  <section id="confirm" class="card hidden">
+    <p>Tap Continue to pick a new password for your Kepta&nbsp;account.</p>
+    <button id="continueBtn" type="button">Continue</button>
+    <div id="confirmMsg" class="msg hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Step 2: the link worked. Pick the new password. -->
+  <section id="update" class="card hidden">
+    <p>Pick a new password. It needs at least 6 characters. Your old password keeps
+    working until you save a new&nbsp;one.</p>
+    <form id="updateForm" novalidate>
+      <label for="account">Account</label>
+      <input id="account" type="email" autocomplete="username" readonly>
+      <label for="pw1">New Password</label>
+      <input id="pw1" type="password" autocomplete="new-password" maxlength="72" required>
+      <label for="pw2">Type It Again</label>
+      <input id="pw2" type="password" autocomplete="new-password" maxlength="72" required>
+      <label class="check" for="showPw"><input id="showPw" type="checkbox"> Show&nbsp;Passwords</label>
+      <button id="saveBtn" type="submit">Save New Password</button>
+    </form>
+    <div id="updateMsg" class="msg hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Step 3: saved. -->
+  <section id="done" class="card hidden">
+    <p class="msg ok" role="status">Your new password is saved. Open the Kepta app and
+    sign in with&nbsp;it.</p>
+    <p class="muted">This page signed itself out, so nothing stays signed in on this
+    browser. You can close&nbsp;it.</p>
+  </section>
+
+  <footer>
+    <p>Stuck? Email <a href="mailto:support@kepta.kitchen">support@kepta.kitchen</a> and
+    we’ll help you get back&nbsp;in.</p>
+    <p><a href="/">Home</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy&nbsp;Policy</a></p>
+    <p>© 2026 Effort Zero, LLC. Kepta is a product of <a href="https://effortzero.app">Effort&nbsp;Zero</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

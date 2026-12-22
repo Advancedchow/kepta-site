@@ -1,0 +1,51 @@
+/* Styles for /reset only. Kept in its own file (not inline like the other
+   pages) so the page's content policy can refuse every inline style and
+   script. Same colors, fonts and header as the rest of kepta.kitchen. */
+:root { --green: #0F6E56; --deep: #0B5743; --ink: #1c1c1a; --muted: #6b6b66;
+        --canvas: #F7F7F4; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+       background: var(--canvas); margin: 0; font-size: 1.05rem; line-height: 1.6; }
+header.site { display: flex; align-items: center; gap: 0.6rem; max-width: 640px;
+              margin: 0 auto; padding: 1.1rem 1.25rem 0; }
+header.site img { width: 38px; height: 38px; border-radius: 10px; }
+header.site a.wordmark { color: var(--green); font-weight: 700; text-decoration: none;
+                         font-size: 1.15rem; }
+header.site nav { margin-left: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+header.site nav a { color: var(--green); text-decoration: none; font-size: 1rem;
+                    font-weight: 600; white-space: nowrap; }
+header.site nav a:hover { text-decoration: underline; }
+main { max-width: 640px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+main a { color: var(--green); }
+h1 { color: var(--green); font-size: 1.7rem; line-height: 1.2; margin: 0.6rem 0 1rem;
+     letter-spacing: -0.01em; }
+.card { background: #fff; border: 1px solid var(--green); border-radius: 16px;
+        padding: 1.3rem 1.4rem; }
+.card > p:first-child { margin-top: 0; }
+label { display: block; font-weight: 600; margin-top: 1rem; }
+input[type="email"], input[type="password"], input[type="text"] {
+  display: block; width: 100%; margin-top: 0.35rem; padding: 0.7rem 0.8rem;
+  font: inherit; font-size: 1rem; color: var(--ink); border: 1px solid #c9c9c3;
+  border-radius: 10px; background: #fff; }
+input[readonly] { background: var(--canvas); color: var(--muted); }
+input:focus-visible, button:focus-visible { outline: 3px solid rgba(15,110,86,0.45);
+                                            outline-offset: 2px; }
+.check { display: flex; align-items: center; gap: 0.5rem; font-weight: 400;
+         margin-top: 0.9rem; }
+.check input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--green); }
+button { display: inline-block; margin-top: 1.25rem; padding: 0.8rem 1.4rem;
+         min-height: 44px; font: inherit; font-size: 1rem; font-weight: 600; color: #fff;
+         background: var(--green); border: none; border-radius: 999px; cursor: pointer; }
+button:hover { background: var(--deep); }
+button:disabled { opacity: 0.45; cursor: default; }
+.msg { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.98rem; }
+.msg.ok { background: #e4f0ea; color: var(--deep); }
+.msg.bad { background: #f7e7e4; color: #8f2f1f; }
+.muted { color: var(--muted); font-size: 0.95rem; }
+.hidden { display: none; }
+.no-js .js-only { display: none; }
+footer { color: var(--muted); font-size: 0.95rem; margin-top: 3rem; text-align: center; }
+footer a { color: var(--green); white-space: nowrap; }
+/* No orphan lines, as on the other pages. Older browsers simply wrap. */
+p, li { text-wrap: pretty; }
+h1, label, button, footer p { text-wrap: balance; }
