@@ -159,6 +159,8 @@
   h1, h2, h3, h4, summary, figcaption, caption, th, .kicker, footer p, label, button, .lede, .answer p, .big, .when { text-wrap: balance; }
   header.site nav a, footer a { white-space: nowrap; }
 
+  /* Phones: the two header links shrink a little so the header stays on one line at 375 and wider. */
+  @media (max-width: 440px) { header.site nav { gap: 0.75rem; } header.site nav a { font-size: 0.9rem; } }
   /* How Long Does It Last pages: three storage columns, and the food list on the index. */
   .v { white-space: nowrap; }
   td.no .v { color: var(--muted); }
