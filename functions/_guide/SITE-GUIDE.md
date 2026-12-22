@@ -77,8 +77,8 @@ is what is served.
   tags, the Smart App Banner line (`apple-itunes-app`, app id 6805635396), the footer links,
   and the Write to Us sheet if it shows an email address.
 - **New outside address** (picture, font, script): avoid it. The pages link to many outside
-  sources, but load nothing from other hosts in the visitor's browser today. Self-host the file instead. If one is truly needed, say
-  so to John first.
+  sources, but load nothing from other hosts in the visitor's browser today. Self-host the
+  file instead. If one is truly needed, say so to John first.
 - **Secrets:** the form's mail key is the Pages secret `RESEND_API_KEY` (Production). Only
   deployments made after a secret is added can read it. Never put a key in code, a commit, a
   screenshot or a chat.
