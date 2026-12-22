@@ -29,6 +29,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script src="/site.js" defer></script>
 <style>
+  /* A picture element wraps some images for lighter WebP files; it adds no box of its own. */
+  picture { display: contents; }
   :root {
     --green: #0F6E56;
     --deep: #0B5743;
@@ -270,7 +272,7 @@
 <main>
 
   <section class="hero">
-    <img class="logo" src="kepta-logo.png" alt="Kepta">
+    <picture><source type="image/webp" srcset="/kepta-logo-128.webp?v=1221 1x, /kepta-logo-256.webp?v=1221 2x, /kepta-logo-384.webp?v=1221 3x"><img class="logo" src="kepta-logo.png" alt="Kepta"></picture>
     <h1>Kepta<span style="font-weight:600; opacity:0.75;">: Kitchen&nbsp;Inventory</span></h1>
     <p class="tagline">Waste Less, Save&nbsp;Money</p>
     <p class="lede">Kepta keeps track of the food in your fridge, freezer, and pantry, warns you
@@ -472,7 +474,7 @@
       you <em>keep</em>, recipes worth <em>keeping</em>. It's also the Lithuanian word for
       <em>baked</em>, which felt right for an app that would rather see your food cooked
       than&nbsp;tossed.</p>
-      <img class="name-logo" src="kepta-logo.png" alt="" width="88" height="88" loading="lazy">
+      <picture><source type="image/webp" srcset="/kepta-logo-128.webp?v=1221 1x, /kepta-logo-256.webp?v=1221 2x, /kepta-logo-384.webp?v=1221 3x"><img class="name-logo" src="kepta-logo.png" alt="" width="88" height="88" loading="lazy"></picture>
     </div>
     <div class="cta-card">
       <h2>Put your kitchen in&nbsp;Kepta</h2>

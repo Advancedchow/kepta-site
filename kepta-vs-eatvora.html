@@ -27,6 +27,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
+  /* A picture element wraps some images for lighter WebP files; it adds no box of its own. */
+  picture { display: contents; }
   :root { --green: #0F6E56; --deep: #0B5743; --ink: #1c1c1a; --muted: #6b6b66;
           --canvas: #F7F7F4; --card-border: rgba(15,110,86,0.14); }
   * { box-sizing: border-box; }
@@ -121,7 +123,7 @@
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/"><img src="kepta-logo.png" alt="">Kepta</a>
+  <a class="brand" href="/"><picture><source type="image/webp" srcset="/kepta-logo-128.webp?v=1221"><img src="kepta-logo.png" alt=""></picture>Kepta</a>
   <nav aria-label="Site">
     <a href="/">Home</a>
     <a href="/cozzo-alternative">CozZo Alternative</a>
