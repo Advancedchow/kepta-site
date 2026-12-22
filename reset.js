@@ -218,32 +218,21 @@
     //    Only a password recovery link is accepted here; any other kind is
     //    dropped without signing in.
     if (tokens && link.hashType === "recovery") {
-      var set;
-      try {
-        set = await client.auth.setSession(tokens);
-      } catch (e) {
-        set = { error: e };
-      }
+      await useHashLink(client, tokens);
       tokens = null;
-      if (set.error || !set.data || !set.data.session) {
-        showRequest(set.error && isOffline(set.error) ? TEXT.offline : TEXT.expired);
-        return;
-      }
-      // The browser's History list may still hold the first address, tokens
-      // and all, even after the address bar was cleaned. Trading the link's
-      // refresh token for a new one right away means that copy can't start a
-      // new sign-in later. (Its access token still runs out within the hour.)
-      try { await client.auth.refreshSession(); } catch (e) { /* the current sign-in still works */ }
-      showUpdate(set.data.session.user && set.data.session.user.email);
       return;
     }
     tokens = null;
 
     // 2. The token form of the link: wait for one tap.
     if (link.tokenHash && link.queryType === "recovery") {
+      var tokenHash = link.tokenHash;
+      link.tokenHash = "";
+      pending = function () { return useTokenHash(client, tokenHash); };
       only("confirm");
       return;
     }
+    link.tokenHash = "";
 
     // 3. A link only an app can finish.
     if (link.code) {
@@ -263,6 +252,66 @@
     }
 
     showRequest();
+  }
+
+  // What Continue does: use a token-form link after one tap, or try a link
+  // again after the connection dropped. The link stays in this variable only
+  // (never in the page or in storage) and is dropped once used.
+  var pending = null;
+
+  function waitForRetry(retry) {
+    pending = retry;
+    only("confirm");
+    el("continueBtn").disabled = false;
+    say("confirmMsg", TEXT.offline, false);
+  }
+
+  async function useHashLink(client, tokens) {
+    var set;
+    try {
+      set = await client.auth.setSession(tokens);
+    } catch (e) {
+      set = { error: e };
+    }
+    if (set.error && isOffline(set.error)) {
+      // Nothing was used up. One tap tries the same link again, so the
+      // person doesn't need another email (Supabase sends few an hour).
+      waitForRetry(function () { return useHashLink(client, tokens); });
+      return;
+    }
+    pending = null;
+    if (set.error || !set.data || !set.data.session) {
+      showRequest(TEXT.expired);
+      return;
+    }
+    // The browser's History list may still hold the first address, tokens
+    // and all, even after the address bar was cleaned. Trading the link's
+    // refresh token for a new one right away means that copy can't start a
+    // new sign-in later. (Its access token still runs out within the hour.)
+    try { await client.auth.refreshSession(); } catch (e) { /* the current sign-in still works */ }
+    showUpdate(set.data.session.user && set.data.session.user.email);
+  }
+
+  async function useTokenHash(client, tokenHash) {
+    var result;
+    try {
+      result = await client.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+    } catch (e) {
+      result = { error: e };
+    }
+    var error = result && result.error;
+    var session = result && result.data && result.data.session;
+    if (error && isOffline(error)) {
+      // Nothing was used up; the same tap can be tried again.
+      waitForRetry(function () { return useTokenHash(client, tokenHash); });
+      return;
+    }
+    pending = null;
+    if (!error && session) {
+      showUpdate(session.user && session.user.email);
+      return;
+    }
+    showRequest(error && isTooMany(error) ? TEXT.tooMany : TEXT.expired);
   }
 
   function wireForms(client) {
@@ -321,32 +370,18 @@
       }, 1000);
     }
 
-    // ---- Step 1b: use a token-form link after one tap. ----
+    // ---- Step 1b: Continue (a token-form link, or a retry). ----
     el("continueBtn").addEventListener("click", async function () {
-      var button = el("continueBtn");
-      button.disabled = true;
+      if (!pending) { return; }
+      var run = pending;
+      pending = null;
+      el("continueBtn").disabled = true;
       clear("confirmMsg");
-      var result;
       try {
-        result = await client.auth.verifyOtp({ token_hash: link.tokenHash, type: "recovery" });
+        await run();
       } catch (e) {
-        result = { error: e };
+        showRequest(TEXT.linkFailed);
       }
-      var error = result && result.error;
-      var session = result && result.data && result.data.session;
-      if (!error && session) {
-        link.tokenHash = "";
-        showUpdate(session.user && session.user.email);
-        return;
-      }
-      if (error && isOffline(error)) {
-        // Nothing was used up; the same tap can be tried again.
-        button.disabled = false;
-        say("confirmMsg", TEXT.offline, false);
-        return;
-      }
-      link.tokenHash = "";
-      showRequest(error && isTooMany(error) ? TEXT.tooMany : TEXT.expired);
     });
 
     // ---- Step 2: save the new password. ----
@@ -399,6 +434,8 @@
       var code = errorCode(error);
       if (code === "same_password") {
         say("updateMsg", TEXT.same, false);
+      } else if (code === "validation_failed") {
+        say("updateMsg", TEXT.long, false);
       } else if (code === "weak_password" || (error && error.name === "AuthWeakPasswordError")) {
         say("updateMsg", weakText(error), false);
       } else if (isTooMany(error)) {
