@@ -55,6 +55,9 @@
 }
 </script>
 <style>
+  /* Skip link: hidden until a keyboard user tabs to it, then shown at the top left. */
+  .skip { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 1000; width: auto; height: auto; margin: 0; padding: 0.5rem 1rem; overflow: visible; clip: auto; white-space: nowrap; background: #fff; color: #0F6E56; font-weight: 600; text-decoration: none; border-radius: 999px; box-shadow: 0 4px 16px rgba(28,28,26,0.18); }
   /* A picture element wraps some images for lighter WebP files; it and its source add no box of their own. */
   picture { display: contents; } picture source { display: none; }
   :root { --green: #0F6E56; --deep: #0B5743; --ink: #1c1c1a; --muted: #6b6b66;
@@ -139,6 +142,7 @@
 <script src="/contact.js?v=5" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <picture><source type="image/webp" srcset="/kepta-logo-128.webp?v=1221"><img src="/kepta-logo.png" alt=""></picture>
   <a class="wordmark" href="/">Kepta</a>
@@ -147,7 +151,7 @@
     <a href="/support">Support</a>
   </nav>
 </header>
-<main>
+<main id="main">
   <article class="prose">
     <p class="postmeta"><a href="/blog">Kepta blog</a> · Last checked October 23,&nbsp;2026</p>
     <h1 style="margin-left:0;">Half a Jar of Spoiled Sauce: What to Do With the Food and the&nbsp;Jar</h1>
