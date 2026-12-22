@@ -29,8 +29,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script src="/site.js" defer></script>
 <style>
-  /* A picture element wraps some images for lighter WebP files; it adds no box of its own. */
-  picture { display: contents; }
+  /* A picture element wraps some images for lighter WebP files; it and its source add no box of their own. */
+  picture { display: contents; } picture source { display: none; }
   :root {
     --green: #0F6E56;
     --deep: #0B5743;
